@@ -1,3 +1,8 @@
+import consultorio640 from './maqueta/consultorio-640.webp'
+import consultorio1086 from './maqueta/consultorio-1086.webp'
+import recepcion448 from './maqueta/recepcion-448.webp'
+import recepcion896 from './maqueta/recepcion-896.webp'
+
 export type Foto = {
   src: string
   srcSet?: string
@@ -23,7 +28,6 @@ type Consulta = {
   consultorio?: Foto
   recepcion?: Foto
   equipo: string
-  serviciosConfirmados: boolean
   testimonios: Testimonio[]
   video?: { src: string; poster: string; subtitulos: string }
   fuenteSatisfaccionMaxima: string
@@ -43,10 +47,9 @@ export const consulta: Consulta = {
   consultorio: undefined, // Foto de portada 3:4. Indicar src, srcSet y alt.
   recepcion: undefined, // Foto del perfil 4:5. Indicar src, srcSet y alt.
   equipo: '', // Párrafo revisado sobre personal, especialidades y formación en la clínica.
-  serviciosConfirmados: false, // Revisar las diez fichas antes de habilitar la sección en producción.
   testimonios: [], // Con autorización para publicar texto, nombre y foto. Dos o más activan controles.
   video: undefined, // Requiere src, poster y subtitulos en español (.vtt). Activa el vídeo.
-  fuenteSatisfaccionMaxima: '', // Fuente y fecha que acrediten el máximo. Activa la franja y su fuente.
+  fuenteSatisfaccionMaxima: '', // Fuente y fecha que acrediten la medición. Sustituye el aviso de maqueta.
 }
 
 export const servicios = [
@@ -122,29 +125,27 @@ export const servicios = [
   },
 ] as const
 
-// Esta rama se elimina al compilar. Las muestras nunca se usan como destinos de enlaces.
-export const muestra = import.meta.env.DEV && !new URLSearchParams(location.search).has('publicable')
-  ? {
-      consultorio: {
-        src: '/src/maqueta/consultorio-1086.webp',
-        srcSet: '/src/maqueta/consultorio-640.webp 640w, /src/maqueta/consultorio-1086.webp 1086w',
-        alt: 'Vista ilustrativa de un consultorio con sillón dental junto a una ventana.',
-        provisional: true,
-      },
-      recepcion: {
-        src: '/src/maqueta/recepcion-896.webp',
-        srcSet: '/src/maqueta/recepcion-448.webp 448w, /src/maqueta/recepcion-896.webp 896w',
-        alt: 'Vista ilustrativa de una recepción con flores blancas y luz cálida.',
-        provisional: true,
-      },
-      equipo: 'Nuestro equipo está altamente capacitado y cuenta con especialistas en las principales áreas de la odontología, que se mantienen al día en los principales congresos nacionales e internacionales.',
-      horario: 'De lunes a viernes, de 9:00 a 17:30',
-      testimonios: [
-        { nombre: 'Muestra 01', texto: 'Espacio para un testimonio autorizado.' },
-        { nombre: 'Muestra 02', texto: 'Espacio para una segunda experiencia.' },
-      ],
-    }
-  : null
+// La misma composición en desarrollo y producción. Los datos de consulta tienen prioridad.
+export const muestra = {
+  consultorio: {
+    src: consultorio1086,
+    srcSet: `${consultorio640} 640w, ${consultorio1086} 1086w`,
+    alt: 'Vista ilustrativa de un consultorio con sillón dental junto a una ventana.',
+    provisional: true,
+  },
+  recepcion: {
+    src: recepcion896,
+    srcSet: `${recepcion448} 448w, ${recepcion896} 896w`,
+    alt: 'Vista ilustrativa de una recepción con flores blancas y luz cálida.',
+    provisional: true,
+  },
+  equipo: 'Nuestro equipo está altamente capacitado y cuenta con especialistas en las principales áreas de la odontología, que se mantienen al día en los principales congresos nacionales e internacionales.',
+  horario: 'De lunes a viernes, de 9:00 a 17:30',
+  testimonios: [
+    { nombre: 'Muestra 01', texto: 'Espacio para un testimonio autorizado.' },
+    { nombre: 'Muestra 02', texto: 'Espacio para una segunda experiencia.' },
+  ],
+}
 
 export function perfilInstagram() {
   const usuario = consulta.instagram

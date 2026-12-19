@@ -44,6 +44,6 @@ export function Arco({ foto, portada = false }: { foto: Foto; portada?: boolean 
         : '(max-width: 759px) 92vw, (max-width: 1260px) 37vw, 448px'}
       loading={portada ? 'eager' : 'lazy'} fetchPriority={portada ? 'high' : 'auto'} />
     {portada && <figcaption><span>Atención</span><em>con cercanía y dedicación</em></figcaption>}
-    {import.meta.env.DEV && foto.provisional && <small>Imagen ilustrativa</small>}
+    {foto.provisional && <small>Imagen ilustrativa</small>}
   </figure>
 }

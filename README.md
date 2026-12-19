@@ -10,9 +10,8 @@ Usar pnpm desde la raíz. En este equipo las dependencias y Chromium ya están d
 pnpm dev
 ```
 
-- La [vista local](http://localhost:5173/) muestra la maqueta completa. Los dos interiores son ilustrativos y el horario está pendiente de confirmación. El carrusel utiliza fichas de posición sin atribuir opiniones a nadie.
-- La [vista sin muestras](http://localhost:5173/?publicable) permite revisar los datos disponibles sin recompilar. También se puede añadir `?publicable` al puerto que indique Vite.
-- `pnpm build` genera la versión pública en `dist/` sin los recursos de muestra. `pnpm preview` sirve esa compilación en local. No se ha desplegado.
+- La [vista local](http://localhost:5173/) y la compilación para Vercel usan las mismas secciones, imágenes y tarjetas. No hay que definir variables de entorno ni añadir parámetros a la URL.
+- Para revisar la compilación de producción, ejecutar `pnpm build` y después `pnpm preview`. Vite genera `dist/` e incluye las dos resoluciones de cada imagen en `dist/assets/`.
 - El panel de Vite está desactivado para que no tape las capturas. Se puede activar iniciando el servidor con la variable de entorno `VITE_DEVTOOLS=1`.
 
 ## Contenido y publicación
@@ -21,9 +20,9 @@ pnpm dev
 
 «Hablar por WhatsApp» prepara un mensaje editable para el número confirmado **+52 222 680 2839**. Cada tarjeta incluye el nombre del área en el borrador. Si falta el número, las consultas llevan a Contacto. La web no envía mensajes automáticamente, registra datos ni reserva citas. Los enlaces sociales requieren un usuario confirmado.
 
-En [Áreas](http://localhost:5173/#areas), «Otras áreas de atención» muestra las fichas 06 a 10 antes del mismo botón. Al abrirlas, el foco pasa al grupo y la tecla Tab recorre las consultas desde la ficha 06. Las diez fichas están disponibles en desarrollo. Para incluirlas en la compilación pública, revisar la oferta y los textos de la clínica y activar `serviciosConfirmados` en el registro editorial.
+En [Áreas](http://localhost:5173/#areas) se muestran las fichas 01 a 05. «Otras áreas de atención» despliega las fichas 06 a 10 antes del mismo botón. Al abrirlas, el foco pasa al grupo y la tecla Tab recorre las consultas desde la ficha 06.
 
-La salida actual de producción es informativa. Solo incluye las secciones que tienen contenido disponible y omite sus anclas cuando faltan. El símbolo dental es una recreación vectorial de la referencia. Validar su uso antes de publicar. La URL canónica, las etiquetas sociales y los datos estructurados quedan fuera hasta disponer de una URL y recursos definitivos.
+La compilación conserva los interiores ilustrativos y los espacios reservados para la biografía, las fotos de pacientes, los testimonios y el vídeo. Los datos de `consulta` sustituyen las muestras compartidas al completarlos. El vídeo requiere un archivo, un póster y subtítulos. El horario y la valoración conservan avisos visibles mientras estén pendientes de verificación. Revisar las descripciones de los servicios y del equipo antes de publicar. El símbolo dental es una recreación vectorial de la referencia.
 
 ## Comprobación reproducible
 
@@ -35,11 +34,11 @@ pnpm exec playwright test
 
 [Playwright](playwright.config.ts) arranca Vite en 127.0.0.1 con los puertos 4174 para desarrollo y 4175 para la compilación. Ambos deben estar libres. Las [pruebas](tests/landing.spec.ts) utilizan Chromium, bloquean solicitudes externas y controlan errores de página, consola y recursos. Las pruebas de enlaces, vídeo, subtítulos y testimonio individual sustituyen datos solo dentro del navegador de prueba. El vídeo se produce en memoria. No se abren WhatsApp ni Instagram.
 
-Las capturas se regeneran tras cargar las fuentes, recorrer el documento y esperar el estado final de las tarjetas. El tamaño de referencia sirve para comparar la composición. El CSS no fija la altura de la página.
+Playwright compara las capturas completas de desarrollo y producción, y vuelve a comparar la sección de áreas con las diez tarjetas desplegadas a 390, 768 y 1370 px. Las capturas se realizan después de cargar las fuentes y las imágenes.
 
 | Escritorio | Tableta | Móvil | Producción |
 | --- | --- | --- | --- |
-| [1370 px](capturas/landing-1370.png) · [1440 px](capturas/landing-1440.png) | [768 px](capturas/landing-768.png) | [390 px](capturas/landing-390.png) | [Sin muestras](capturas/produccion.png) |
+| [1370 px](capturas/landing-1370.png) · [1440 px](capturas/landing-1440.png) | [768 px](capturas/landing-768.png) | [390 px](capturas/landing-390.png) | [1370 px](capturas/produccion.png) |
 
 [Contacto en escritorio](capturas/contacto.png) · [Contacto en móvil](capturas/contacto-movil.png) · [Áreas desplegadas en escritorio](capturas/areas-abiertas.png) · [Fichas adicionales en móvil](capturas/areas-movil.png)
 

@@ -6,8 +6,6 @@ import { Areas } from './Areas'
 import { Experiencias } from './Experiencias'
 import './App.css'
 
-const hayAreas = consulta.serviciosConfirmados || !!muestra
-const hayPerfil = !!(muestra || consulta.especialidad || consulta.cedula || consulta.biografia || consulta.recepcion)
 const instagram = perfilInstagram()
 
 function Cabecera() {
@@ -39,9 +37,9 @@ function Cabecera() {
         <Icono nombre={abierto ? 'cerrar' : 'menu'} size={24} />
       </button>
       <nav ref={nav} id="navegacion" aria-label="Principal" onClick={() => abrir(false)}>
-        {hayAreas && <a href="#areas">Áreas</a>}
+        <a href="#areas">Áreas</a>
         <a href="#clinica">Sobre la clínica</a>
-        {hayPerfil && <a href="#perfil">Perfil profesional</a>}
+        <a href="#perfil">Perfil profesional</a>
         <a href="#contacto">Contacto</a>
       </nav>
     </div>
@@ -49,7 +47,7 @@ function Cabecera() {
 }
 
 function Portada() {
-  const foto = consulta.consultorio ?? muestra?.consultorio
+  const foto = consulta.consultorio ?? muestra.consultorio
   return <>
     <section className="wrap hero grid items-center">
       <div>
@@ -61,21 +59,20 @@ function Portada() {
           <Instagram className="button secondary">Ver Instagram</Instagram>
         </div>
       </div>
-      {foto && <Arco foto={foto} portada />}
+      <Arco foto={foto} portada />
     </section>
-    {(muestra || whatsapp() || instagram) && <section className="wrap agenda flex justify-between">
+    <section className="wrap agenda flex justify-between">
       <div>
         <h2>Agenda tu consulta</h2>
         <p>Habla directamente con nuestro equipo para consultar los horarios disponibles y recibir las indicaciones iniciales.</p>
       </div>
-      <EnlaceConsulta>{whatsapp() || muestra ? 'Agendar por WhatsApp' : 'Consultar disponibilidad'}</EnlaceConsulta>
-    </section>}
+      <EnlaceConsulta>{whatsapp() ? 'Agendar por WhatsApp' : 'Consultar disponibilidad'}</EnlaceConsulta>
+    </section>
   </>
 }
 
 function Clinica() {
-  const equipo = consulta.equipo || muestra?.equipo
-  const foto = consulta.recepcion ?? muestra?.recepcion
+  const foto = consulta.recepcion ?? muestra.recepcion
   return <>
     <section id="clinica" tabIndex={-1} className="wrap clinic grid justify-between">
       <div>
@@ -84,19 +81,19 @@ function Clinica() {
       </div>
       <div className="story">
         <p>Creemos que la excelencia en odontología combina la tecnología de vanguardia con un trato humano.</p>
-        {equipo && <p>{equipo}</p>}
+        <p>{consulta.equipo || muestra.equipo}</p>
         <p>Aquí, cada consulta comienza escuchándote con atención para comprender tus deseos y necesidades y transformar tu sonrisa con un trato cercano y personalizado.</p>
       </div>
     </section>
-    {hayPerfil && <section id="perfil" tabIndex={-1} className="wrap profile grid items-center">
-      {foto && <Arco foto={foto} />}
+    <section id="perfil" tabIndex={-1} className="wrap profile grid items-center">
+      <Arco foto={foto} />
       <div className="bio relative">
         <Titulo etiqueta="Perfil profesional">{consulta.nombre}</Titulo>
         <Credenciales />
-        {consulta.biografia ? <p>{consulta.biografia}</p> : muestra && <p>Biografía profesional pendiente de confirmación.</p>}
+        <p>{consulta.biografia || 'Biografía profesional pendiente de confirmación.'}</p>
         <Instagram>Seguir en Instagram</Instagram>
       </div>
-    </section>}
+    </section>
   </>
 }
 
@@ -108,9 +105,7 @@ function Credenciales() {
 function Contacto() {
   const enlace = whatsapp()
   const telefono = ('+' + consulta.whatsapp).replace(/^\+52(\d{3})(\d{3})(\d{4})$/, '+52 $1 $2 $3')
-  const horario = consulta.horario || muestra?.horario
-  const hayDatos = enlace || horario || consulta.direccion
-  const hayCanal = enlace || instagram || muestra
+  const hayCanal = enlace || instagram
   return <section id="contacto" tabIndex={-1}>
     <div className="wide contact grid justify-between">
       <div>
@@ -123,15 +118,15 @@ function Contacto() {
         {enlace ? <EnlaceConsulta>Hablar por WhatsApp</EnlaceConsulta> :
           <Instagram className="button">Ver Instagram</Instagram>}
       </div>
-      {hayDatos && <div className="details">
+      <div className="details">
         <h3>Información de atención</h3>
         <dl>
           {enlace && <div><dt>WhatsApp</dt><dd><a href={enlace}>{telefono}</a></dd></div>}
-          {(consulta.direccion || muestra) && <div><dt>Ubicación</dt><dd>{consulta.direccion || 'Por confirmar'}</dd></div>}
-          {horario && <div><dt>Horario</dt><dd>{horario}</dd></div>}
+          <div><dt>Ubicación</dt><dd>{consulta.direccion || 'Por confirmar'}</dd></div>
+          <div><dt>Horario</dt><dd>{consulta.horario || muestra.horario}</dd></div>
         </dl>
-        {muestra && !consulta.horario && <small>Horario pendiente de confirmación.</small>}
-      </div>}
+        {!consulta.horario && <small>Horario pendiente de confirmación.</small>}
+      </div>
     </div>
   </section>
 }
@@ -162,7 +157,7 @@ export default function App() {
     <Cabecera />
     <main id="contenido" tabIndex={-1}>
       <Portada />
-      {hayAreas && <Areas />}
+      <Areas />
       <Clinica />
       <Experiencias />
       <Contacto />

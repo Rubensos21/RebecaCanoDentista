@@ -10,7 +10,7 @@ Explicar las áreas, el trato y el perfil profesional con un tono cercano. La pe
 
 ## Límites
 
-El encargo y la referencia visual se conservan en el proyecto. Los datos de ejemplo solo sirven para revisión local. El contenido de producción se gestiona en `src/consulta.ts`. No se identifica a pacientes sin autorización. La página debe funcionar con teclado, ampliación de texto y movimiento reducido.
+El encargo y la referencia visual se conservan en el proyecto. Desarrollo y producción comparten el diseño completo y los contenidos de `src/consulta.ts`. Las imágenes ilustrativas y los espacios de muestra se identifican en ambos entornos. No se identifica a pacientes sin autorización. La página debe funcionar con teclado, ampliación de texto y movimiento reducido.
 
 ## Tecnologías
 

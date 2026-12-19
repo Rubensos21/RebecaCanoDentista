@@ -18,10 +18,6 @@ h1 em { color: var(--accent); font-weight: 450; font-size: 1.032em; line-height:
 .intro, .story { font-size: 1.0625rem; }
 .intro { max-width: 505px; margin-block: 24px 40px; }
 .actions { gap: 18px 26px; }
-.hero:not(:has(.cover)) { display: block; text-align: center; padding-block: var(--section-gap); }
-.hero:not(:has(.cover)) > div { padding: 0; margin: auto; }
-.hero:not(:has(.cover)) :is(.label,.actions) { justify-content: center; }
-.hero:not(:has(.cover)) .intro { margin-inline: auto; }
 .arch { overflow: hidden; }
 .arch:has(small) img { filter: saturate(.68); }
 .reception:has(small) img { opacity: .79; }
@@ -147,15 +143,13 @@ h1 em { color: var(--accent); font-weight: 450; font-size: 1.032em; line-height:
   padding: clamp(36px, 4.68vw, 64px);
   min-height: min(37.1vw, 508px);
 }
-.bio:only-child { margin: 0; grid-column: 1/-1; min-height: 0; }
 .bio .headline { margin-bottom: 16px; }
 .bio .credentials { font-size: .75rem; font-weight: 600; color: var(--link); }
 .bio .social { margin-top: 20px; }
 
 /* Experiencias */
-.experiences { background: var(--mist); padding-block: var(--section-gap); }
-.experiences:has(.rating) {
-  padding-top: 0;
+.experiences {
+  padding-bottom: var(--section-gap);
   background: linear-gradient(var(--paper) 36px, var(--mist) 36px);
 }
 .rating {

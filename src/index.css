@@ -26,7 +26,9 @@
   --pressed: #66a7e1;
   --green: #25d366;
   --deep-green: #075e54;
-  --shade: rgb(18 29 26 / 61%);
+  /* Evita el redondeo del canal alfa a 8 bits al minificar el degradado. */
+  --shade-opacity: .61;
+  --shade: rgb(18 29 26 / var(--shade-opacity));
   --sans: 'DM Sans Variable', system-ui, sans-serif;
   --serif: 'Playfair Display Variable', Georgia, serif;
   --ease: cubic-bezier(.22, 1, .36, 1);

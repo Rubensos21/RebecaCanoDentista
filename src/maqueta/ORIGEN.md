@@ -1,6 +1,6 @@
 # Imágenes ilustrativas locales
 
-Generadas con la herramienta integrada ImageGen a partir de descripciones de espacios vacíos. No se aportó la maqueta al generador. Se optimizaron en WebP con calidad 85. No representan instalaciones verificadas y no se distribuyen en la compilación de producción.
+Generadas con la herramienta integrada ImageGen a partir de descripciones de espacios vacíos. No se aportó la maqueta al generador. Se optimizaron en WebP con calidad 85. Se incluyen en desarrollo y producción con la leyenda «Imagen ilustrativa» porque no representan instalaciones verificadas.
 
 ## Consultorio
 

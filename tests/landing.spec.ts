@@ -122,7 +122,7 @@ test('menú móvil, foco, Escape, anclas y regreso al inicio', async ({ page }) 
 })
 
 test('sin WhatsApp las diez áreas llevan a contacto', async ({ page }) => {
-  await conDatos(page, { whatsapp: '', serviciosConfirmados: true })
+  await conDatos(page, { whatsapp: '' })
   const disclosure = page.getByRole('button', { name: /Otras áreas/ })
   await disclosure.focus()
   await page.keyboard.press('Space')
@@ -217,10 +217,24 @@ test('carrusel manual, teclado, arrastre y movimiento reducido', async ({ page }
   await expect(status).toHaveText('Testimonio 2 de 2')
 })
 
-test('producción omite las muestras y evita enlaces vacíos', async ({ page }) => {
-  await open(page, 'http://127.0.0.1:4175/')
-  await expect(page.locator('a[href=""], a[href="#"], blockquote, video, #areas, #perfil')).toHaveCount(0)
-  await expect(page.locator('body')).not.toContainText(/17:30|Satisfacción máxima|provisional|Invisalign|testimonio/i)
+const produccion = 'http://127.0.0.1:4175/'
+
+test('producción incluye las secciones, las fotos locales y las diez áreas', async ({ page }) => {
+  await open(page, produccion)
+  await expect(page.locator('#areas article')).toHaveCount(5)
+  for (const selector of ['.cover', '.agenda', '#clinica', '#perfil', '.rating', '.carousel', '.video-frame', '#contacto', 'footer']) {
+    await expect(page.locator(selector)).toBeVisible()
+  }
+  await expect(page.locator('.arch img')).toHaveCount(2)
+  for (const foto of await page.locator('.arch img').all()) {
+    await expect(foto).toHaveAttribute('src', /^\/assets\/.+\.webp$/)
+    await expect(foto).toHaveAttribute('srcset', /^\/assets\/.+\.webp \d+w, \/assets\/.+\.webp \d+w$/)
+  }
+  const abrir = page.getByRole('button', { name: /Otras áreas/ })
+  await abrir.click()
+  await expect(page.locator('#areas article em')).toHaveText(['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'])
+  await expect(page.locator('#areas a[href^="https://wa.me/522226802839?text="]')).toHaveCount(10)
+  await expect(page.locator('a[href=""], a[href="#"], video')).toHaveCount(0)
   await expect(page.getByRole('link', { name: 'Hablar por WhatsApp' })).toBeVisible()
   for (const link of await page.locator('a[href^="http"]').all()) {
     await expect(link).toHaveAttribute('href', /^https:\/\/wa\.me\/522226802839\?text=Hola/)
@@ -229,8 +243,40 @@ test('producción omite las muestras y evita enlaces vacíos', async ({ page }) 
     await expect(page.locator((await link.getAttribute('href'))!)).toHaveCount(1)
   }
   await checkWidth(page)
-  await page.screenshot({ path: 'capturas/produccion.png', fullPage: true })
+  await abrir.click()
+  await expect(page.locator('#otras-areas')).toBeHidden()
 })
+
+for (const [width, height] of [[1370, 900], [768, 1024], [390, 844]]) {
+  test(`producción coincide visualmente con desarrollo a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    async function capturar(url: string) {
+      await open(page, url)
+      await page.mouse.move(0, 0)
+      await page.locator('.reception').scrollIntoViewIfNeeded()
+      await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0))
+      await page.evaluate(async () => {
+        await Promise.all([...document.images].map(img => img.decode()))
+        window.scrollTo(0, 0)
+        // El acceso flotante se ajusta al contenido visible mediante IntersectionObserver.
+        await new Promise(requestAnimationFrame)
+        await new Promise(requestAnimationFrame)
+      })
+      const path = url === produccion && width === 1370 ? 'capturas/produccion.png' : undefined
+      const pagina = await page.screenshot({ fullPage: true, path })
+      await page.getByRole('button', { name: /Otras áreas/ }).click()
+      await expect(page.locator('#areas article')).toHaveCount(10)
+      await expect(page.locator('.floating')).toBeHidden()
+      const areas = await page.locator('#areas').screenshot()
+      return { pagina, areas }
+    }
+    const local = await capturar('/')
+    const dist = await capturar(produccion)
+    expect(dist.pagina.equals(local.pagina), 'Página completa').toBe(true)
+    expect(dist.areas.equals(local.areas), 'Áreas desplegadas').toBe(true)
+  })
+}
 
 // Se cambia únicamente el registro de datos de este navegador. No hay interruptores
 // de prueba en la página ni números de prueba en el paquete de producción.
@@ -240,7 +286,7 @@ async function conDatos(page: Page, values: Record<string, unknown>) {
     const body = await response.text() + '\nObject.assign(consulta, ' + JSON.stringify(values) + ')'
     await route.fulfill({ response, body })
   })
-  await open(page, '/?publicable')
+  await open(page)
 }
 
 test('un testimonio queda visible sin controles ni carrusel activo', async ({ page }) => {
@@ -252,7 +298,7 @@ test('un testimonio queda visible sin controles ni carrusel activo', async ({ pa
 
 test('los borradores son editables, específicos de cada área y solo apuntan al número configurado', async ({ page }) => {
   await conDatos(page, {
-    whatsapp: '12025550123', instagram: 'prueba_local', biografia: 'Ficha de prueba.', serviciosConfirmados: true,
+    whatsapp: '12025550123', instagram: 'prueba_local', biografia: 'Ficha de prueba.',
   })
   const flotante = page.getByRole('link', { name: 'Consultar por WhatsApp' })
   await expect(flotante).toBeVisible()

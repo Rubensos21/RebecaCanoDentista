@@ -38,7 +38,7 @@ function Carrusel({ items }: { items: Testimonio[] }) {
             aria-hidden={index !== actual}>
             {foto ? <img loading="lazy" src={foto.src} srcSet={foto.srcSet} sizes="170px"
               alt={foto.alt} width="170" height="220" className="portrait object-cover" /> :
-              import.meta.env.DEV && items === muestra?.testimonios && <div className="portrait grid place-items-center" aria-hidden="true">
+              items === muestra.testimonios && <div className="portrait grid place-items-center" aria-hidden="true">
                 Foto pendiente
               </div>}
             <blockquote><em>{texto}</em></blockquote>
@@ -66,13 +66,12 @@ function Carrusel({ items }: { items: Testimonio[] }) {
 
 export function Experiencias() {
   const fuente = consulta.fuenteSatisfaccionMaxima
-  const items = consulta.testimonios.length ? consulta.testimonios : muestra?.testimonios ?? []
+  const items = consulta.testimonios.length ? consulta.testimonios : muestra.testimonios
   const video = consulta.video
   const completo = video?.src && video.poster && video.subtitulos
-  if (!muestra && !fuente && !items.length && !completo) return null
 
   return <div className="experiences">
-    {(fuente || muestra) && <section className="wrap rating grid items-center">
+    <section className="wrap rating grid items-center">
       <div>
         <h2>Satisfacción de los pacientes</h2>
         <em>Satisfacción máxima</em>
@@ -81,13 +80,13 @@ export function Experiencias() {
         {[1, 2, 3, 4, 5].map(i => <span key={i} />)}
       </div>
       <p className="level inline-flex items-center gap-2"><Icono nombre="sonrisa" size={26} />Nivel máximo</p>
-      <small>{fuente ? `Fuente de la medición · ${fuente}` : import.meta.env.DEV && 'Maqueta · Valoración sin verificar'}</small>
-    </section>}
-    {items.length > 0 && <section className="wrap reviews grid justify-between">
+      <small>{fuente ? `Fuente de la medición · ${fuente}` : 'Maqueta · Valoración sin verificar'}</small>
+    </section>
+    <section className="wrap reviews grid justify-between">
       <div><Titulo etiqueta="Experiencias de pacientes">Lo que dicen los pacientes.</Titulo></div>
       <Carrusel items={items} />
-    </section>}
-    {(completo || muestra) && <section className="wrap film grid items-center justify-between">
+    </section>
+    <section className="wrap film grid items-center justify-between">
       <div>
         <Titulo etiqueta="En vídeo">Una experiencia contada en primera persona.</Titulo>
         <p>Mira el testimonio completo sin salir del sitio.</p>
@@ -96,8 +95,8 @@ export function Experiencias() {
         {video && completo ? <video controls playsInline preload="none" src={video.src} poster={video.poster}
           aria-label="Testimonio de paciente" width="400" height="505">
           <track kind="captions" srcLang="es" label="Español" src={video.subtitulos} default />
-        </video> : import.meta.env.DEV && <span>Vídeo pendiente</span>}
+        </video> : <span>Vídeo pendiente</span>}
       </div>
-    </section>}
+    </section>
   </div>
 }
