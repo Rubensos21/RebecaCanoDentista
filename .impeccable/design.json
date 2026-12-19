@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T04:38:18.000Z",
+  "title": "Sistema de diseño de la Dra. Rebeca Cano",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#f4f3f5",
+        "tonalRamp": [
+          "oklch(15% 0.0009 308.4)",
+          "oklch(26% 0.0016 308.4)",
+          "oklch(38% 0.0024 308.4)",
+          "oklch(49% 0.0028 308.4)",
+          "oklch(61% 0.0028 308.4)",
+          "oklch(72% 0.0020 308.4)",
+          "oklch(84% 0.0011 308.4)",
+          "oklch(95% 0.0004 308.4)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta verde",
+        "canonical": "#23342f",
+        "tonalRamp": [
+          "oklch(15% 0.0080 174.5)",
+          "oklch(26% 0.0139 174.5)",
+          "oklch(38% 0.0204 174.5)",
+          "oklch(49% 0.0241 174.5)",
+          "oklch(61% 0.0235 174.5)",
+          "oklch(72% 0.0169 174.5)",
+          "oklch(84% 0.0096 174.5)",
+          "oklch(95% 0.0030 174.5)"
+        ]
+      },
+      "body": {
+        "role": "neutral",
+        "displayName": "Gris verdoso",
+        "canonical": "#5e6a65",
+        "tonalRamp": [
+          "oklch(15% 0.0055 168.7)",
+          "oklch(26% 0.0096 168.7)",
+          "oklch(38% 0.0140 168.7)",
+          "oklch(49% 0.0166 168.7)",
+          "oklch(61% 0.0162 168.7)",
+          "oklch(72% 0.0116 168.7)",
+          "oklch(84% 0.0066 168.7)",
+          "oklch(95% 0.0021 168.7)"
+        ]
+      },
+      "label": {
+        "role": "neutral",
+        "displayName": "Pizarra",
+        "canonical": "#536779",
+        "tonalRamp": [
+          "oklch(15% 0.0125 245.8)",
+          "oklch(26% 0.0217 245.8)",
+          "oklch(38% 0.0317 245.8)",
+          "oklch(49% 0.0375 245.8)",
+          "oklch(61% 0.0366 245.8)",
+          "oklch(72% 0.0263 245.8)",
+          "oklch(84% 0.0150 245.8)",
+          "oklch(95% 0.0047 245.8)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Azul de la cursiva",
+        "canonical": "#4c91ce",
+        "tonalRamp": [
+          "oklch(15% 0.0386 247.4)",
+          "oklch(26% 0.0669 247.4)",
+          "oklch(38% 0.0977 247.4)",
+          "oklch(49% 0.1157 247.4)",
+          "oklch(61% 0.1128 247.4)",
+          "oklch(72% 0.0810 247.4)",
+          "oklch(84% 0.0463 247.4)",
+          "oklch(95% 0.0145 247.4)"
+        ]
+      },
+      "blue": {
+        "role": "primary",
+        "displayName": "Azul de acción",
+        "canonical": "#71afe6",
+        "tonalRamp": [
+          "oklch(15% 0.0343 246.5)",
+          "oklch(26% 0.0594 246.5)",
+          "oklch(38% 0.0868 246.5)",
+          "oklch(49% 0.1028 246.5)",
+          "oklch(61% 0.1002 246.5)",
+          "oklch(72% 0.0719 246.5)",
+          "oklch(84% 0.0411 246.5)",
+          "oklch(95% 0.0128 246.5)"
+        ]
+      },
+      "navy": {
+        "role": "primary",
+        "displayName": "Azul marino",
+        "canonical": "#17354e",
+        "tonalRamp": [
+          "oklch(15% 0.0192 246.1)",
+          "oklch(26% 0.0332 246.1)",
+          "oklch(38% 0.0485 246.1)",
+          "oklch(49% 0.0575 246.1)",
+          "oklch(61% 0.0560 246.1)",
+          "oklch(72% 0.0402 246.1)",
+          "oklch(84% 0.0230 246.1)",
+          "oklch(95% 0.0072 246.1)"
+        ]
+      },
+      "pink": {
+        "role": "secondary",
+        "displayName": "Rosa de las franjas",
+        "canonical": "#e8cad9",
+        "tonalRamp": [
+          "oklch(15% 0.0130 346.3)",
+          "oklch(26% 0.0225 346.3)",
+          "oklch(38% 0.0329 346.3)",
+          "oklch(49% 0.0390 346.3)",
+          "oklch(61% 0.0380 346.3)",
+          "oklch(72% 0.0273 346.3)",
+          "oklch(84% 0.0156 346.3)",
+          "oklch(95% 0.0049 346.3)"
+        ]
+      },
+      "blush": {
+        "role": "secondary",
+        "displayName": "Rosa tenue",
+        "canonical": "#f3e3eb",
+        "tonalRamp": [
+          "oklch(15% 0.0068 345.7)",
+          "oklch(26% 0.0117 345.7)",
+          "oklch(38% 0.0172 345.7)",
+          "oklch(49% 0.0203 345.7)",
+          "oklch(61% 0.0198 345.7)",
+          "oklch(72% 0.0142 345.7)",
+          "oklch(84% 0.0081 345.7)",
+          "oklch(95% 0.0025 345.7)"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Gris azulado",
+        "canonical": "#e5eaee",
+        "tonalRamp": [
+          "oklch(15% 0.0025 241.7)",
+          "oklch(26% 0.0044 241.7)",
+          "oklch(38% 0.0064 241.7)",
+          "oklch(49% 0.0076 241.7)",
+          "oklch(61% 0.0074 241.7)",
+          "oklch(72% 0.0053 241.7)",
+          "oklch(84% 0.0031 241.7)",
+          "oklch(95% 0.0010 241.7)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Gris de las divisiones",
+        "canonical": "#c8d1d9",
+        "tonalRamp": [
+          "oklch(15% 0.0049 244.7)",
+          "oklch(26% 0.0086 244.7)",
+          "oklch(38% 0.0125 244.7)",
+          "oklch(49% 0.0148 244.7)",
+          "oklch(61% 0.0145 244.7)",
+          "oklch(72% 0.0104 244.7)",
+          "oklch(84% 0.0059 244.7)",
+          "oklch(95% 0.0019 244.7)"
+        ]
+      },
+      "plum": {
+        "role": "secondary",
+        "displayName": "Ciruela",
+        "canonical": "#685665",
+        "tonalRamp": [
+          "oklch(15% 0.0110 331.7)",
+          "oklch(26% 0.0190 331.7)",
+          "oklch(38% 0.0278 331.7)",
+          "oklch(49% 0.0329 331.7)",
+          "oklch(61% 0.0321 331.7)",
+          "oklch(72% 0.0230 331.7)",
+          "oklch(84% 0.0132 331.7)",
+          "oklch(95% 0.0041 331.7)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Blanco",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(26% 0.0000 0.0)",
+          "oklch(38% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(72% 0.0000 0.0)",
+          "oklch(84% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "link": {
+        "role": "primary",
+        "displayName": "Azul de enlace",
+        "canonical": "#28608b",
+        "tonalRamp": [
+          "oklch(15% 0.0304 244.8)",
+          "oklch(26% 0.0526 244.8)",
+          "oklch(38% 0.0769 244.8)",
+          "oklch(49% 0.0911 244.8)",
+          "oklch(61% 0.0888 244.8)",
+          "oklch(72% 0.0638 244.8)",
+          "oklch(84% 0.0364 244.8)",
+          "oklch(95% 0.0114 244.8)"
+        ]
+      },
+      "figure": {
+        "role": "primary",
+        "displayName": "Azul de numeración",
+        "canonical": "#4688c5",
+        "tonalRamp": [
+          "oklch(15% 0.0384 248.6)",
+          "oklch(26% 0.0665 248.6)",
+          "oklch(38% 0.0972 248.6)",
+          "oklch(49% 0.1151 248.6)",
+          "oklch(61% 0.1122 248.6)",
+          "oklch(72% 0.0806 248.6)",
+          "oklch(84% 0.0460 248.6)",
+          "oklch(95% 0.0144 248.6)"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Pizarra oscura",
+        "canonical": "#435969",
+        "tonalRamp": [
+          "oklch(15% 0.0125 240.2)",
+          "oklch(26% 0.0217 240.2)",
+          "oklch(38% 0.0317 240.2)",
+          "oklch(49% 0.0375 240.2)",
+          "oklch(61% 0.0366 240.2)",
+          "oklch(72% 0.0263 240.2)",
+          "oklch(84% 0.0150 240.2)",
+          "oklch(95% 0.0047 240.2)"
+        ]
+      },
+      "outline": {
+        "role": "neutral",
+        "displayName": "Contorno gris azulado",
+        "canonical": "#6c8093",
+        "tonalRamp": [
+          "oklch(15% 0.0125 247.1)",
+          "oklch(26% 0.0216 247.1)",
+          "oklch(38% 0.0316 247.1)",
+          "oklch(49% 0.0374 247.1)",
+          "oklch(61% 0.0365 247.1)",
+          "oklch(72% 0.0262 247.1)",
+          "oklch(84% 0.0150 247.1)",
+          "oklch(95% 0.0047 247.1)"
+        ]
+      },
+      "hover": {
+        "role": "primary",
+        "displayName": "Azul al pasar el puntero",
+        "canonical": "#87bff0",
+        "tonalRamp": [
+          "oklch(15% 0.0304 245.7)",
+          "oklch(26% 0.0528 245.7)",
+          "oklch(38% 0.0771 245.7)",
+          "oklch(49% 0.0913 245.7)",
+          "oklch(61% 0.0891 245.7)",
+          "oklch(72% 0.0639 245.7)",
+          "oklch(84% 0.0365 245.7)",
+          "oklch(95% 0.0114 245.7)"
+        ]
+      },
+      "pressed": {
+        "role": "primary",
+        "displayName": "Azul al pulsar",
+        "canonical": "#66a7e1",
+        "tonalRamp": [
+          "oklch(15% 0.0362 246.9)",
+          "oklch(26% 0.0627 246.9)",
+          "oklch(38% 0.0916 246.9)",
+          "oklch(49% 0.1085 246.9)",
+          "oklch(61% 0.1057 246.9)",
+          "oklch(72% 0.0759 246.9)",
+          "oklch(84% 0.0434 246.9)",
+          "oklch(95% 0.0136 246.9)"
+        ]
+      },
+      "green": {
+        "role": "tertiary",
+        "displayName": "Verde de WhatsApp",
+        "canonical": "#25d366",
+        "tonalRamp": [
+          "oklch(15% 0.0672 149.7)",
+          "oklch(26% 0.1164 149.7)",
+          "oklch(38% 0.1701 149.7)",
+          "oklch(49% 0.2015 149.7)",
+          "oklch(61% 0.1964 149.7)",
+          "oklch(72% 0.1410 149.7)",
+          "oklch(84% 0.0806 149.7)",
+          "oklch(95% 0.0252 149.7)"
+        ]
+      },
+      "deep-green": {
+        "role": "tertiary",
+        "displayName": "Verde oscuro",
+        "canonical": "#075e54",
+        "tonalRamp": [
+          "oklch(15% 0.0251 182.2)",
+          "oklch(26% 0.0436 182.2)",
+          "oklch(38% 0.0637 182.2)",
+          "oklch(49% 0.0754 182.2)",
+          "oklch(61% 0.0735 182.2)",
+          "oklch(72% 0.0528 182.2)",
+          "oklch(84% 0.0302 182.2)",
+          "oklch(95% 0.0094 182.2)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Portada",
+        "purpose": "Titular principal."
+      },
+      "emphasis": {
+        "displayName": "Énfasis",
+        "purpose": "Frase final del titular en cursiva."
+      },
+      "headline": {
+        "displayName": "Sección",
+        "purpose": "Encabezado principal de cada bloque."
+      },
+      "title": {
+        "displayName": "Área",
+        "purpose": "Título de cada tarjeta."
+      },
+      "body": {
+        "displayName": "Cuerpo",
+        "purpose": "Párrafos de lectura."
+      },
+      "label": {
+        "displayName": "Rótulo",
+        "purpose": "Texto en mayúsculas junto al filete."
+      },
+      "action": {
+        "displayName": "Acción",
+        "purpose": "Texto de los botones."
+      }
+    },
+    "shadows": [
+      {
+        "name": "level",
+        "value": "4px 4px var(--navy)",
+        "purpose": "Insignia de satisfacción."
+      },
+      {
+        "name": "video-frame",
+        "value": "14px 14px var(--pink)",
+        "purpose": "Marco de vídeo."
+      },
+      {
+        "name": "video-frame-mobile",
+        "value": "9px 9px var(--pink)",
+        "purpose": "Marco de vídeo hasta 759 px."
+      },
+      {
+        "name": "floating",
+        "value": "4px 4px currentColor",
+        "purpose": "Acceso flotante de WhatsApp."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.22, 1, .36, 1)",
+        "purpose": "Flechas y pulsación."
+      },
+      {
+        "name": "press",
+        "value": "140ms",
+        "purpose": "Reducción al 97 % al pulsar."
+      },
+      {
+        "name": "arrow",
+        "value": "180ms",
+        "purpose": "Avance de 3 px al pasar el puntero."
+      },
+      {
+        "name": "background",
+        "value": "180ms ease",
+        "purpose": "Cambio de fondo de botones."
+      },
+      {
+        "name": "services",
+        "value": "460ms",
+        "purpose": "Entrada única de las fichas desde 14 px y opacidad inicial de 0,25."
+      },
+      {
+        "name": "stagger",
+        "value": "60ms",
+        "purpose": "Intervalo entre las tarjetas que entran juntas."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "360px"
+      },
+      {
+        "name": "one-card",
+        "value": "589px"
+      },
+      {
+        "name": "mobile",
+        "value": "759px"
+      },
+      {
+        "name": "profile",
+        "value": "920px"
+      },
+      {
+        "name": "three-cards",
+        "value": "1120px"
+      },
+      {
+        "name": "spacing",
+        "value": "1249px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Acción principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Enlace al contacto desde la portada.",
+      "html": "<button type=\"button\" class=\"ds-button-primary\">Solicitar información<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h15m-6.5-6.5L19 12l-6.5 6.5\" /></svg></button>",
+      "css": ".ds-button-primary{box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px;cursor:pointer;text-decoration:none;text-underline-offset:.25em;font:400 .875rem/1.5 var(--sans,'DM Sans Variable', system-ui, sans-serif);color:var(--ink,#23342f);gap:18px;min-height:53px;padding:12px 20px;border-radius:99px;border:1px solid var(--link,#28608b);color:var(--navy,#17354e);font-weight:600;background:var(--blue,#71afe6)}.ds-button-primary:focus-visible{outline:3px solid var(--navy,#17354e);outline-offset:4px}@media (hover:hover) and (pointer:fine){.ds-button-primary:hover{background:var(--hover,#87bff0)}}.ds-button-primary:active{background:var(--pressed,#66a7e1)}@media (prefers-reduced-motion:no-preference){.ds-button-primary{transition:transform 140ms var(--ease,cubic-bezier(.22, 1, .36, 1)),background-color 180ms ease}.ds-button-primary:active{transform:scale(.97)}@media (hover:hover) and (pointer:fine){.ds-button-primary svg{transition:transform 180ms var(--ease,cubic-bezier(.22, 1, .36, 1))}.ds-button-primary:hover svg{transform:translateX(3px)}}}"
+    },
+    {
+      "name": "Acción secundaria",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acceso al perfil confirmado de Instagram.",
+      "html": "<button type=\"button\" class=\"ds-button-secondary\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" /><circle cx=\"12\" cy=\"12\" r=\"4\" /><circle cx=\"17.5\" cy=\"6.5\" r=\".85\" fill=\"currentColor\" /></svg>Ver Instagram</button>",
+      "css": ".ds-button-secondary{box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px;cursor:pointer;text-decoration:none;text-underline-offset:.25em;font:400 .875rem/1.5 var(--sans,'DM Sans Variable', system-ui, sans-serif);color:var(--ink,#23342f);gap:10px;min-height:53px;padding:12px 20px;border-radius:99px;border:1px solid var(--outline,#6c8093);color:var(--navy,#17354e);font-weight:600;background:var(--mist,#e5eaee)}.ds-button-secondary:focus-visible{outline:3px solid var(--navy,#17354e);outline-offset:4px}@media (hover:hover) and (pointer:fine){.ds-button-secondary:hover{background:var(--line,#c8d1d9)}}.ds-button-secondary:active{background:var(--pressed,#66a7e1)}@media (prefers-reduced-motion:no-preference){.ds-button-secondary{transition:transform 140ms var(--ease,cubic-bezier(.22, 1, .36, 1)),background-color 180ms ease}.ds-button-secondary:active{transform:scale(.97)}}"
+    },
+    {
+      "name": "Navegación",
+      "kind": "nav",
+      "refersTo": "navigation-contact",
+      "description": "El último enlace destaca con un contorno de cápsula.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Principal\"><a href=\"#clinica\">Sobre la clínica</a><a href=\"#contacto\">Contacto</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:32px;flex-wrap:wrap}.ds-nav a{box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px;cursor:pointer;text-decoration:none;text-underline-offset:.25em;font:400 .875rem/1.5 var(--sans,'DM Sans Variable', system-ui, sans-serif);color:var(--ink,#23342f);}.ds-nav a:last-child{border:1px solid var(--outline,#6c8093);padding-inline:18px;border-radius:99px}@media (hover:hover) and (pointer:fine){.ds-nav a:last-child:hover{background:var(--line,#c8d1d9)}}.ds-nav a:focus-visible{outline:3px solid var(--navy,#17354e);outline-offset:4px}@media (hover:hover) and (pointer:fine){.ds-nav a:hover{text-decoration:underline}}.ds-nav a:active{color:var(--navy,#17354e);text-decoration:underline}"
+    },
+    {
+      "name": "Rótulo de sección",
+      "kind": "custom",
+      "refersTo": "heading-label",
+      "description": "El filete acompaña al rótulo de la sección.",
+      "html": "<p class=\"ds-label\">Áreas de atención</p>",
+      "css": ".ds-label{margin:0;display:flex;align-items:center;gap:12px;font:600 .75rem/1.5 var(--sans,'DM Sans Variable', system-ui, sans-serif);text-transform:uppercase;letter-spacing:.14em;color:var(--label,#536779)}.ds-label::before{content:\"\";width:28px;height:1px;background:var(--blue,#71afe6)}"
+    },
+    {
+      "name": "Tarjeta de área",
+      "kind": "card",
+      "refersTo": "service-card",
+      "description": "Primera tarjeta de la maqueta con numeración e ilustración dental.",
+      "html": "<article class=\"ds-service\"><div><em aria-hidden=\"true\">01</em><svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 14C5 6 13 3 24 3s19 3 19 11c0 7-4 20-8 27-2 4-4 5-6 5-5 0-1-14-5-14s0 14-5 14c-2 0-4-1-6-5C9 34 5 21 5 14Zm8 6q11 5 22 0m-21-2v5m10-3v6m10-8v5\" /></svg></div><h3>Ortodoncia e Invisalign</h3><p>Alineación dental con aparatos fijos o alineadores transparentes.</p><a href=\"#contacto\">Agenda tu evaluación para Invisalign<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h15m-6.5-6.5L19 12l-6.5 6.5\" /></svg></a></article>",
+      "css": ".ds-service{display:flex;flex-direction:column;box-sizing:border-box;width:min(215px,100%);min-height:425px;padding:36px 32px 28px;border-radius:19px;background:var(--blush,#f3e3eb);color:var(--ink,#23342f);font:400 1rem/1.5 var(--sans,'DM Sans Variable', system-ui, sans-serif)}.ds-service div{display:flex;justify-content:space-between;color:var(--link,#28608b);margin-bottom:25px;padding-right:5px}.ds-service em{font:italic 400 1.75rem/1.25 var(--serif,'Playfair Display Variable', Georgia, serif);color:var(--figure,#4688c5)}.ds-service h3{margin:auto 0 0;font:620 1.25rem/1.25 var(--sans,'DM Sans Variable', system-ui, sans-serif);letter-spacing:-.03em;max-width:7em}.ds-service p{margin:12px 0 22px;color:var(--body,#5e6a65);font-size:.875rem;line-height:1.7}.ds-service a{box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px;cursor:pointer;text-decoration:none;text-underline-offset:.25em;font:400 .875rem/1.5 var(--sans,'DM Sans Variable', system-ui, sans-serif);color:var(--ink,#23342f);justify-content:space-between;gap:5px;color:var(--link,#28608b);font:600 .75rem/1.35 var(--sans,'DM Sans Variable', system-ui, sans-serif);border-top:1px solid var(--line,#c8d1d9);padding-top:9px;min-height:58px}.ds-service svg{flex-shrink:0}.ds-service a:focus-visible{outline:3px solid var(--navy,#17354e);outline-offset:4px}@media (hover:hover) and (pointer:fine){.ds-service a:hover{text-decoration:underline}}.ds-service a:active{color:var(--navy,#17354e);text-decoration:underline}@media (prefers-reduced-motion:no-preference){@media (hover:hover) and (pointer:fine){.ds-service a svg{transition:transform 180ms var(--ease,cubic-bezier(.22, 1, .36, 1))}.ds-service a:hover svg{transform:translateX(3px)}}}"
+    },
+    {
+      "name": "Otras áreas",
+      "kind": "button",
+      "refersTo": "more-areas",
+      "description": "Desplegable en reposo.",
+      "html": "<button class=\"ds-more\" type=\"button\" aria-expanded=\"false\"><span>Otras áreas de atención<small>Ver estética, prótesis, endodoncia y odontología general</small></span><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h15m-6.5-6.5L19 12l-6.5 6.5\" /></svg></button>",
+      "css": ".ds-more{box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px;cursor:pointer;text-decoration:none;text-underline-offset:.25em;font:400 .875rem/1.5 var(--sans,'DM Sans Variable', system-ui, sans-serif);color:var(--ink,#23342f);width:100%;min-height:89px;justify-content:space-between;gap:16px;padding:20px 28px;text-align:left;font-weight:700;font-size:.9375rem;background:var(--line,#c8d1d9);border:0}.ds-more small{display:block;margin-top:4px;color:var(--secondary,#435969);font-weight:400;font-size:.75rem}.ds-more svg{flex-shrink:0}.ds-more:focus-visible{outline:3px solid var(--navy,#17354e);outline-offset:4px}@media (hover:hover) and (pointer:fine){.ds-more:hover{background:var(--mist,#e5eaee)}}.ds-more:active{color:var(--navy,#17354e);text-decoration:underline}@media (prefers-reduced-motion:no-preference){@media (hover:hover) and (pointer:fine){.ds-more svg{transition:transform 180ms var(--ease,cubic-bezier(.22, 1, .36, 1))}.ds-more:hover svg{transform:translateX(3px)}}}"
+    },
+    {
+      "name": "Control del carrusel",
+      "kind": "button",
+      "refersTo": "carousel-control",
+      "description": "Flecha para avanzar entre dos o más testimonios.",
+      "html": "<button class=\"ds-next\" type=\"button\" aria-label=\"Testimonio siguiente\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h15m-6.5-6.5L19 12l-6.5 6.5\" /></svg></button>",
+      "css": ".ds-next{box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px;cursor:pointer;text-decoration:none;text-underline-offset:.25em;font:400 .875rem/1.5 var(--sans,'DM Sans Variable', system-ui, sans-serif);color:var(--ink,#23342f);color:var(--link,#28608b);border:1px solid var(--outline,#6c8093);border-radius:50%;background:transparent;padding:0}.ds-next:focus-visible{outline:3px solid var(--navy,#17354e);outline-offset:4px}@media (hover:hover) and (pointer:fine){.ds-next:hover{background:var(--line,#c8d1d9)}}.ds-next:active{background:var(--pressed,#66a7e1)}@media (prefers-reduced-motion:no-preference){.ds-next{transition:transform 140ms var(--ease,cubic-bezier(.22, 1, .36, 1)),background-color 180ms ease}.ds-next:active{transform:scale(.97)}}"
+    },
+    {
+      "name": "Acceso a WhatsApp",
+      "kind": "button",
+      "refersTo": "floating-contact",
+      "description": "Acceso flotante con número confirmado.",
+      "html": "<button class=\"ds-whatsapp\" type=\"button\" aria-label=\"Consultar por WhatsApp\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.8 17a9.5 9.5 0 1 1 3.4 3.2l-5 1.5Z\" /><path d=\"M7.3 7.3q1.3-1.6 2.1.1l1.1 2.3-1.2 1.6q1.2 2.4 3.8 3.4l1.5-1.7 3 1.5c.3 2-1.7 3.4-3.8 2.7C9.4 16 5 10.6 7.3 7.3Z\" /></svg></button>",
+      "css": ".ds-whatsapp{box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px;cursor:pointer;text-decoration:none;text-underline-offset:.25em;font:400 .875rem/1.5 var(--sans,'DM Sans Variable', system-ui, sans-serif);color:var(--ink,#23342f);width:58px;height:58px;background:var(--green,#25d366);color:var(--deep-green,#075e54);border-radius:50%;border:2px solid currentColor;box-shadow:4px 4px currentColor;padding:0}.ds-whatsapp:focus-visible{outline:3px solid var(--navy,#17354e);outline-offset:4px}@media (hover:hover) and (pointer:fine){.ds-whatsapp:hover{cursor:pointer}}.ds-whatsapp:active{color:var(--deep-green,#075e54)}@media (prefers-reduced-motion:no-preference){.ds-whatsapp{transition:transform 140ms var(--ease,cubic-bezier(.22, 1, .36, 1)),background-color 180ms ease}.ds-whatsapp:active{transform:scale(.97)}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Arcos fotográficos y cursiva azul",
+    "overview": "La portada combina un titular compacto con una fotografía de luz natural. La frase final en cursiva azul pone el acento en la comodidad del paciente.\n\nLos fondos rosa y gris azulado separan grupos de contenido. Los márgenes amplios dejan espacio para las fotografías y para leer los párrafos sin perder de vista la acción principal.",
+    "keyCharacteristics": [
+      "Columnas asimétricas y arcos de base casi recta.",
+      "Rótulos en mayúsculas con un filete azul.",
+      "Acciones en cápsulas e ilustraciones de trazo fino."
+    ],
+    "rules": [],
+    "dos": [
+      "Mantén el texto de las fotos seleccionable y el foco visible sobre cada fondo.",
+      "Deja que el contenido determine la altura y centra la portada cuando falte la foto."
+    ],
+    "donts": [
+      "Evita el azul de la cursiva en texto pequeño sobre las tarjetas.",
+      "Evita animar la portada o avanzar el carrusel automáticamente."
+    ]
+  }
+}

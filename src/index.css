@@ -1,0 +1,139 @@
+/* Hallmark · Dirección fijada por la maqueta. Firma visual del arco y la cursiva azul. */
+/* El contraste y el foco prevalecen sobre los contornos pálidos del original. */
+@import "tailwindcss" source("./");
+@import "@fontsource-variable/dm-sans/wght.css";
+@import "@fontsource-variable/playfair-display/wght-italic.css";
+
+:root {
+  --paper: #f4f3f5;
+  --ink: #23342f;
+  --body: #5e6a65;
+  --label: #536779;
+  --accent: #4c91ce;
+  --blue: #71afe6;
+  --navy: #17354e;
+  --pink: #e8cad9;
+  --blush: #f3e3eb;
+  --mist: #e5eaee;
+  --line: #c8d1d9;
+  --plum: #685665;
+  --white: #fff;
+  --link: #28608b;
+  --figure: #4688c5;
+  --secondary: #435969;
+  --outline: #6c8093;
+  --hover: #87bff0;
+  --pressed: #66a7e1;
+  --green: #25d366;
+  --deep-green: #075e54;
+  --shade: rgb(18 29 26 / 61%);
+  --sans: 'DM Sans Variable', system-ui, sans-serif;
+  --serif: 'Playfair Display Variable', Georgia, serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --margin: clamp(24px, 5vw, 80px);
+  --section-gap: clamp(72px, 8.76vw, 120px);
+
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body { overflow-x: clip; }
+::selection { background: var(--navy); color: var(--white); }
+p { color: var(--body); line-height: 1.7; }
+em { font-family: var(--serif); font-style: italic; }
+h1, h2, h3, p, dd, figcaption { min-width: 0; overflow-wrap: anywhere; }
+svg { flex-shrink: 0; }
+a, button { min-height: 44px; min-width: 44px; text-underline-offset: .25em; }
+button { cursor: pointer; }
+a:focus-visible, button:focus-visible, video:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 4px;
+}
+[tabindex="-1"]:focus { outline: none; }
+section[id], :focus-visible { scroll-margin-block: 24px; }
+.skip {
+  position: absolute;
+  z-index: 5;
+  inset: 12px auto auto 12px;
+  padding: 12px 20px;
+  background: var(--navy);
+  color: var(--white);
+  transform: translateY(-160%);
+}
+.skip:focus { transform: none; }
+
+.wrap, .wide {
+  width: min(1160px, 100% - 2 * var(--margin));
+  margin-inline: auto;
+}
+.wide { width: min(1178px, 100% - 2 * var(--margin)); }
+.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--label);
+}
+.label::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  flex: none;
+  background: var(--blue);
+}
+.headline, h1 {
+  font-size: clamp(2.35rem, 3.95vw, 3.375rem);
+  line-height: 1.1;
+  letter-spacing: -.082em;
+  font-weight: 500;
+}
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  min-height: 53px;
+  padding: 12px 20px;
+  border-radius: 99px;
+  border: 1px solid var(--link);
+  color: var(--navy);
+  font-size: .875rem;
+  font-weight: 600;
+  background-color: var(--blue);
+}
+.button.secondary { background-color: var(--mist); gap: 10px; border-color: var(--outline); }
+.social { font-size: .875rem; font-weight: 600; color: var(--ink); }
+
+@media (hover: hover) and (pointer: fine) {
+  a:not(.button,.brand,.floating):hover { text-decoration: underline; }
+  .button:hover { background-color: var(--hover); }
+  .button.secondary:hover, nav a:last-child:hover, .carousel-controls button:hover { background-color: var(--line); }
+  .more:hover { background-color: var(--mist); }
+}
+.button:active, .carousel-controls button:active { background-color: var(--pressed); }
+a:not(.button,.floating):active, .more:active { color: var(--navy); text-decoration: underline; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .button, .navigation button, .carousel-controls button, .floating {
+    transition: transform 140ms var(--ease), background-color 180ms ease;
+  }
+  :is(.button, .navigation button, .carousel-controls button, .floating):active { transform: scale(.97); }
+  @media (hover: hover) and (pointer: fine) {
+    .flecha { transition: transform 180ms var(--ease); }
+    :is(.button, .service-link, .more[aria-expanded=false]):hover .flecha { transform: translateX(3px); }
+  }
+}
+@media (max-width: 759px) {
+  :root { --margin: clamp(16px, 5.6vw, 24px); --section-gap: 64px; }
+  .headline { font-size: clamp(2rem, 8.7vw, 2.7rem); letter-spacing: -.065em; text-wrap: balance; }
+  .label { font-size: .6875rem; gap: 9px; letter-spacing: .105em; margin-bottom: 18px; }
+  .label::before { width: 22px; }
+}
